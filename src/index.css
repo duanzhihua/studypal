@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* Enable dark mode with class strategy */
+@variant dark (&:where(.dark, .dark *));
+
+/* Enable smooth scrolling for navigation */
+html {
+  scroll-behavior: smooth;
+}
