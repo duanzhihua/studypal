@@ -16,7 +16,32 @@
       "Bash(git remote:*)",
       "Bash(git branch:*)",
       "Bash(git push:*)",
-      "Bash(git config:*)"
+      "Bash(git config:*)",
+      "Bash(openspec apply *)",
+      "Bash(openspec *)",
+      "Bash(npx tsc *)",
+      "Bash(netstat -ano)",
+      "Bash(./venv/Scripts/python -m pip install -r requirements.txt --quiet)",
+      "Bash(venv/Scripts/python -m pip install -r requirements.txt --quiet)",
+      "Bash(venv/Scripts/python -m pip install -q fastapi uvicorn pydantic pydantic-settings python-jose passlib python-multipart aiosqlite email-validator)",
+      "Bash(venv/Scripts/python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(curl -s http://localhost:5174/my-website/)",
+      "Read(//c/Users/AdministratC:/C:/Users/**)",
+      "Bash(python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000)",
+      "Bash(python -c \"from core.config import settings; print\\(settings.cors_origins_list\\)\")",
+      "Bash(pip install *)",
+      "Bash(python -m backend.migrations.create_ai_chat_tables)",
+      "Bash(python migrations/create_ai_chat_tables.py)",
+      "Bash(curl -s http://localhost:8000/docs)",
+      "Bash(curl -s http://localhost:8000/api/chat/health)",
+      "Bash(curl -s http://localhost:5174)",
+      "Bash(curl *)",
+      "Bash(xcopy /E /I /Y sidebar-sections archive\\\\2026-04-20-sidebar-sections)",
+      "Bash(robocopy sidebar-sections *)",
+      "Bash(powershell *)",
+      "Bash(python *)"
     ]
   }
 }

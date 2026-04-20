@@ -1,10 +1,6 @@
 import { useState, useEffect } from 'react'
 
-interface NavigationProps {
-  // 可以在未来扩展 props，比如 logo 图标、自定义链接等
-}
-
-export function Navigation({}: NavigationProps) {
+export function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
 

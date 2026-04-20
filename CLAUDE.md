@@ -11,6 +11,31 @@
 
 3. **out-of-scope 是红线**：proposal.md 中标注为 out-of-scope 的功能，严禁实现。
 
+## OpenSpec 协作规则
+
+### 分阶段交互（防止错上加错）
+
+在执行 `/opsx:apply` 时：
+
+1. 每完成一个 phase 停下来
+2. 总结当前阶段的变更（改了哪些文件、新增了什么）
+3. 等待我 review 确认后再继续下一个 phase
+4. 如果发现偏差，立即停止并说明问题
+
+### 复用优先
+
+- 优先使用已有组件和服务
+- 新建文件前先搜索是否有可复用的
+- 不创建重复的 utility 函数
+
+### 命名一致性
+
+- **Change 命名**：使用 domain-based naming（如 `user-auth`, `ai-chat`），不用 feature-level naming（如 `add-sidebar`, `fix-layout`）
+- **Spec 组织**：按业务域组织（如 `ui/`, `auth/`, `ai/`），每个域下按 capability 命名
+- **React 组件**：使用 `PascalCase`
+- **API 端点**：使用 `kebab-case`
+- **数据库表**：使用 `snake_case`
+
 ## Apply 阶段规则
 
 1. 每完成一个 tasks.md 中的 Phase，停下来。

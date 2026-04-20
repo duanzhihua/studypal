@@ -1,73 +1,103 @@
-# React + TypeScript + Vite
+# StudyPal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+全栈 AI 学习平台，支持用户认证、学习进度追踪和等级系统。
 
-Currently, two official plugins are available:
+## 技术栈
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 前端
+- React 19.2.4
+- TypeScript 6.0.2
+- Vite 8.0.4
+- Tailwind CSS 4.2.2
+- Axios
 
-## React Compiler
+### 后端
+- FastAPI 0.104.1
+- SQLite
+- JWT 认证
+- Python 3.10+
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 快速开始
 
-## Expanding the ESLint configuration
+### 前端
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# 安装依赖
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 配置环境变量
+cp .env.example .env
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 启动开发服务器
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 后端
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# 进入后端目录
+cd backend
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 创建虚拟环境
+python -m venv venv
+
+# 激活虚拟环境
+# Windows:
+venv\Scripts\activate
+# macOS/Linux:
+source venv/bin/activate
+
+# 安装依赖
+pip install -r requirements.txt
+
+# 配置环境变量
+cp .env.example .env
+# 编辑 .env 文件，设置 SECRET_KEY
+
+# 启动服务器
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+访问 http://localhost:8000/docs 查看 API 文档。
+
+## 环境变量
+
+### 前端 (.env)
+```bash
+VITE_API_URL=http://localhost:8000
+```
+
+### 后端 (backend/.env)
+```bash
+SECRET_KEY=your-secret-key-min-32-chars
+ACCESS_TOKEN_EXPIRE_MINUTES=15
+REFRESH_TOKEN_EXPIRE_DAYS=7
+DATABASE_URL=sqlite:///./database.db
+CORS_ORIGINS=["http://localhost:5173", "http://localhost:3000"]
+```
+
+## 功能特性
+
+- 用户注册和登录
+- JWT token 认证和自动刷新
+- 用户 Profile 管理
+- 头像上传
+- 连续学习天数追踪
+- 用户等级系统
+- 暗色模式支持
+
+## 部署
+
+### 前端
+前端可部署到 GitHub Pages、Netlify、Vercel 等静态托管平台。
+
+### 后端
+后端可部署到：
+- Railway
+- Render
+- Fly.io
+- 任何支持 Python 的云平台
+
+## 许可证
+
+MIT

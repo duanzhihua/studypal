@@ -3,11 +3,39 @@ schema: spec-driven
 # 项目上下文
 # 这些信息会在创建 artifacts 时展示给 AI
 context: |
-  项目：个人品牌站（Personal Website）
-  技术栈：React 19 + Vite 7 + TypeScript + Tailwind CSS v4
-  部署：GitHub Pages，base path 为 /my-website/
-  设计风格：科技感，动态粒子风，支持亮/暗切换
-  性能：首屏加载 < 2 秒，所有图片使用 lazy loading
+  项目定位：个人品牌站 → 全栈 AI 学习平台
+  项目类型：渐进式扩展，复用现有前端组件，不推倒重来
+
+  当前状态：纯前端品牌站（单页滚动应用）
+  目标状态：全栈应用（前端展示 + 后端 API 服务）
+
+  技术栈：
+  - 前端：React 19.2.4 + Vite 8.0.4 + TypeScript 6.0.2
+  - 样式：Tailwind CSS 4.2.2 (Vite 插件模式)，支持暗色模式
+  - 路由：当前使用锚点导航 + Intersection Observer（无 React Router）
+  - 后端（计划中）：FastAPI + SQLite
+
+  现有架构约束：
+  - 目录结构：src/{components,hooks,config}，扁平化结构
+  - 数据源：项目数据硬编码在组件内
+  - 状态管理：组件级 useState + localStorage（仅主题）
+  - 无 API 集成、无错误处理层、无加载状态管理
+
+  扩展方向：
+  - 添加 React Router 支持多页面路由
+  - 添加 API 层（services/api/）用于数据获取
+  - 引入状态管理（轻量级方案，优先 React Query）
+  - 后端独立部署，前端通过 REST API 通信
+
+  部署策略：
+  - 前端：GitHub Pages（现有 gh-pages 工作流）
+  - 后端：计划 GitHub Pages + Cloudflare Workers（或类似无服务器方案）
+  - 构建：前后端分离构建，互不影响
+
+  设计约束：
+  - 复用已有组件（ThemeToggle、卡片布局、响应式网格）
+  - 保持暗色模式支持
+  - 新增后端服务不影响前端现有构建流程
 
 # 语言设置
 languages: |
@@ -16,14 +44,24 @@ languages: |
 
 # 各 artifact 的自定义规则
 rules:
-  proposal:
-    - 必须明确写出 out-of-scope（不做什么）
-    - 必须评估对现有功能的影响
-
   specs:
-    - 使用 Given/When/Then 格式描述交互行为
-    - 每个 spec 必须包含至少一个边界/异常场景
+    - 所有 API 行为使用 Given/When/Then 格式描述
+    - 每个 spec 必须包含至少一个错误场景
+    - 每个 requirement 的 scenario 不超过 5 个
+    - 单个 spec 文件不超过 2000 词
+    - 省略理由说明，除非直接影响实现
+    - 使用 RFC 2119 关键词（SHALL/SHOULD/MAY）
 
   tasks:
-    - 每个任务粒度不超过 30 分钟
-    - 按 Phase 分组，每个 Phase 结束后等待用户确认
+    - 单个 task 不超过 2 小时工作量
+    - 相关 task 按 phase 分组
+    - 每个 phase 结束后包含验证步骤
+    - 新建服务前必须先检查是否有可复用的已有服务
+
+  design:
+    - 包含组件层级图（ASCII 图示）
+    - 文档化所有 API 端点规范（路径、方法、请求/响应格式）
+
+  proposal:
+    - 必须显式列出不做的事项（out-of-scope/NOT doing 清单）
+    - 高风险变更必须包含回滚方案
