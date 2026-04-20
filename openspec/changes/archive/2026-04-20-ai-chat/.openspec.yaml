@@ -1,0 +1,27 @@
+name: ai-chat
+schema: spec-driven
+status: complete
+created_at: '2026-04-20T13:20:00+08:00'
+completed_at: '2026-04-20T14:00:00+08:00'
+artifacts:
+  proposal:
+    file: proposal.md
+    status: complete
+  design:
+    file: design.md
+    status: complete
+  specs:
+    directory: specs
+    status: complete
+    items:
+      - path: specs/ai-chat/spec.md
+        status: complete
+      - path: specs/ai-integration/spec.md
+        status: complete
+      - path: specs/personalized-suggestions/spec.md
+        status: complete
+  tasks:
+    file: tasks.md
+    status: complete
+    total_tasks: 85
+    completed_tasks: 85

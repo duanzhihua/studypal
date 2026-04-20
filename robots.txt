@@ -1,0 +1,12 @@
+# robots.txt for Personal Brand Website
+#
+# This file allows search engine crawlers to index all content.
+# Update 'username' in the Sitemap URL with your actual GitHub username.
+
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Sitemap reference
+# TODO: Update 'username' with your actual GitHub username
+Sitemap: https://username.github.io/my-website/sitemap.xml
